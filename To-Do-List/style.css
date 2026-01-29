@@ -1,0 +1,146 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #000;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: rgba(0,0,0,0.85);
+    border: 3px solid #FFD700; /* Cobra yellow */
+    border-radius: 15px;
+    padding: 30px;
+}
+
+h1 {
+    font-size: clamp(1.5em, 5vw, 2.5em);
+    color: #FFD700;
+    text-shadow: 0 0 10px #FFD700;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+#task-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 2px solid #FFD700;
+    background: #111;
+    color: #fff;
+    font-size: clamp(0.9em, 2vw, 1.1em);
+    border-radius: 8px;
+}
+
+button {
+    background: #FFD700;
+    color: #000;
+    border: none;
+    padding: clamp(10px, 2vw, 12px) clamp(15px, 4vw, 20px);
+    font-size: clamp(0.9em, 2vw, 1.1em);
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .1s;
+    white-space: nowrap;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#task-list {
+    text-align: left;
+    margin-top: 20px;
+    min-height: 300px;
+}
+
+.task {
+    background: #222;
+    border-left: 4px solid #FFD700;
+    margin-bottom: 10px;
+    padding: clamp(10px, 3vw, 15px);
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(0.95em, 2vw, 1.2em);
+    transition: all .2s;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task:hover {
+    background: #333;
+}
+
+.task.completed {
+    color: #aaa;
+    text-decoration: line-through;
+    border-left-color: #555;
+}
+
+.delete {
+    background: none;
+    color: #FFD700;
+    border: none;
+    font-size: clamp(1.2em, 3vw, 1.5em);
+    cursor: pointer;
+    transition: all .2s;
+    padding: 5px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 20px;
+        border-radius: 10px;
+    }
+    
+    #task-form {
+        flex-direction: column;
+    }
+    
+    #task-input {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    button {
+        width: 100%;
+    }
+    
+    .task {
+        font-size: 0.95em;
+        padding: 10px;
+    }
+}
+
+.delete:hover {
+    transform: scale(1.2) rotate(90deg);
+}
+
+.stats {
+    font-size: .9em;
+    color: #aaa;
+    margin-top: 30px;
+}
+
